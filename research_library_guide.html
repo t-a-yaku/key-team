@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бібліотека дослідника – Майстерня КЛЮЧ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pk-paper:#f7f3ec;--pk-ink:#1a1410;--pk-gold:#b8860b;--pk-gold-light:#faf5e4;
+    --pk-rust:#8b3a1a;--pk-rust-light:#fdf3f0;--pk-steel:#2e4a6b;--pk-steel-light:#eef2f7;
+    --pk-sage:#3d5c3d;--pk-sage-light:#f0f5f0;--pk-muted:#6b5f52;
+    --pk-border:#d4c9b8;--pk-paper-dark:#ede8df;
+    --inst:#3d5c3d;--inst-light:#f0f5f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Geologica',sans-serif;font-weight:300;background:var(--pk-paper);color:var(--pk-ink);line-height:1.65;padding:0;}
+  nav{position:sticky;top:0;z-index:100;background:var(--pk-ink);padding:0 32px;display:flex;align-items:center;gap:0;overflow-x:auto;}
+  nav .nav-logo{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--pk-gold);letter-spacing:0.05em;padding:14px 20px 14px 0;border-right:1px solid rgba(255,255,255,0.1);margin-right:8px;white-space:nowrap;flex-shrink:0;text-decoration:none;}
+  nav a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:14px 12px;white-space:nowrap;transition:color 0.2s;flex-shrink:0;}
+  nav a:hover{color:#fff;}
+  nav a.active{color:var(--pk-gold);}
+  .page{max-width:860px;margin:0 auto;padding:48px 24px 100px;}
+
+  .doc-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:12px;background:var(--inst);color:#fff;}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.15;margin-bottom:10px;}
+  h1 em{font-style:italic;color:var(--pk-gold);}
+  .lead{font-size:14px;color:var(--pk-muted);max-width:620px;line-height:1.6;margin-bottom:36px;}
+
+  h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--pk-ink);margin:36px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--pk-border);}
+  h3.sub{font-size:14px;font-weight:600;margin:20px 0 8px;}
+  p{font-size:13.5px;line-height:1.65;margin-bottom:10px;max-width:700px;}
+  code{background:rgba(0,0,0,0.07);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:12px;}
+
+  .concept{background:var(--pk-ink);border-radius:6px;padding:26px 30px;margin-bottom:36px;}
+  .concept p{font-size:14px;color:rgba(247,243,236,0.7);line-height:1.7;margin-bottom:10px;max-width:680px;}
+  .concept p:last-child{margin:0;}
+  .concept strong{color:#fff;}
+  .concept em{color:var(--pk-gold);font-style:normal;}
+
+  .table-wrap{overflow-x:auto;margin:16px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{padding:9px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--pk-muted);background:var(--pk-paper-dark);border-bottom:2px solid var(--pk-border);}
+  tbody tr{border-bottom:1px solid var(--pk-border);}
+  tbody tr:last-child{border-bottom:none;}
+  td{padding:10px 14px;vertical-align:top;line-height:1.5;}
+  td.lbl{font-weight:600;font-size:12px;background:var(--pk-paper-dark);border-right:1px solid var(--pk-border);white-space:nowrap;min-width:150px;}
+  td.req{color:var(--pk-sage);font-weight:600;white-space:nowrap;}
+  td.opt{color:var(--pk-muted);white-space:nowrap;}
+
+  .alert{border-radius:4px;padding:16px 20px;margin:16px 0;border:1px solid;}
+  .alert.gold{background:var(--pk-gold-light);border-color:var(--pk-gold);}
+  .alert.rust{background:var(--pk-rust-light);border-color:var(--pk-rust);}
+  .alert.steel{background:var(--inst-light);border-color:var(--inst);}
+  .alert.green{background:var(--pk-sage-light);border-color:var(--pk-sage);}
+  .alert h4{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;}
+  .alert.gold h4{color:#7a5900;}
+  .alert.rust h4{color:var(--pk-rust);}
+  .alert.steel h4{color:var(--inst);}
+  .alert.green h4{color:var(--pk-sage);}
+  .alert p{font-size:13px;margin:0 0 6px;max-width:100%;}
+  .alert p:last-child{margin:0;}
+  .alert ul{list-style:none;padding:0;}
+  .alert ul li{font-size:13px;padding:3px 0 3px 16px;position:relative;line-height:1.5;}
+  .alert.gold ul li::before{content:'✦';position:absolute;left:0;color:var(--pk-gold);font-size:9px;top:5px;}
+  .alert.rust ul li::before{content:'!';position:absolute;left:0;color:var(--pk-rust);font-weight:700;}
+  .alert.steel ul li::before{content:'→';position:absolute;left:0;color:var(--inst);}
+  .alert.green ul li::before{content:'→';position:absolute;left:0;color:var(--pk-sage);}
+
+  .steps{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+  .step{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;padding:14px 16px 14px 12px;background:var(--pk-paper-dark);border:1px solid var(--pk-border);border-radius:4px;}
+  .step-n{width:32px;height:32px;border-radius:50%;background:var(--inst);color:#fff;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-body h4{font-size:13px;font-weight:600;margin-bottom:3px;}
+  .step-body p{font-size:12.5px;margin:0;max-width:100%;}
+  .step-body .tip{font-size:11px;color:var(--pk-muted);font-style:italic;margin-top:5px;}
+
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--pk-border);font-size:11px;color:var(--pk-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  footer a{color:var(--pk-gold);text-decoration:none;}
+  .step-body{min-width:0;}
+  @media(max-width:640px){td.lbl{white-space:normal;min-width:110px;}td.req,td.opt{white-space:normal;}}
+  .checklist{background:var(--pk-paper-dark);border:1px solid var(--pk-border);border-radius:4px;padding:20px 24px;margin:16px 0;}
+  .checklist h3{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pk-muted);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--pk-border);}
+  .chk{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:13px;border-bottom:1px solid var(--pk-border);}
+  .chk:last-child{border-bottom:none;}
+  .box{width:16px;height:16px;border:1.5px solid var(--pk-border);border-radius:2px;background:#fff;flex-shrink:0;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Майстерня КЛЮЧ</a>
+  <a href="#view" class="active">Що бачить читач</a>
+  <a href="#sources">Звідки береться</a>
+  <a href="#book-type">Тип видання</a>
+  <a href="#weight">Вага монографії</a>
+  <a href="#page">Сама сторінка</a>
+  <a href="#checklist">Чеклист</a>
+</nav>
+
+<div class="page">
+
+  <div class="doc-badge">Довідник · Каталогізатори й автори публікацій</div>
+  <h1>Бібліотека дослідника:<br><em>фахове в одному місці</em></h1>
+  <p class="lead">Сторінка для науковця: дослідження, наукові рецензії, монографії й фахові видання про дитячу літературу. Вона нічого не зберігає сама – збирає матеріали з карток, що вже є в базі. Тому вся робота редактора – правильно заповнити кілька полів у картках.</p>
+
+  <div class="concept">
+    <p><strong>Сторінку не наповнюють – її наповнюють картки.</strong> Публікація з правильним типом, книжка з правильним «Типом видання», часопис із правильним типом самі з'являються на сторінці. Помилка в одному полі – і матеріал тут не з'явиться, без жодного попередження.</p>
+  </div>
+
+  <!-- ЩО БАЧИТЬ ЧИТАЧ -->
+  <div id="view" style="scroll-margin-top:56px">
+    <h2>Що бачить читач</h2>
+    <p>На сайті сторінка зветься «Бібліотека дослідника». Угорі – вступ і лічильники: скільки досліджень, монографій, наукових рецензій і фахових видань є в КЛЮЧІ. Далі – чотири розділи.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">1</div><div class="step-body"><h4>«Статті і дослідження»</h4><p>Шість найновіших публікацій-досліджень і посилання «Всі дослідження →» на повний перелік.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><h4>«Наукові рецензії на монографії»</h4><p>Шість найновіших наукових рецензій і «Всі рецензії →».</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body"><h4>«Монографії і підручники»</h4><p>Три фахові книжки й «Всі монографії →» – каталог книжок, де лишаються тільки фахові. Біля монографії – «N досліджень у КЛЮЧі»: скільки досліджень і наукових рецензій її розглядають.</p></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body"><h4>«Фахові видання»</h4><p>Фахові часописи і «Всі видання →».</p></div></div>
+    </div>
+    <p>На картці дослідження чи рецензії читач бачить тип матеріалу, рік, джерело, авторів і діячів, про яких ідеться, а також кнопки «Читати у КЛЮЧі», «Повний текст →» (якщо є посилання на повний текст) і «Джерело →» (якщо є адреса оригінального джерела).</p>
+  </div>
+
+  <!-- ЗВІДКИ БЕРЕТЬСЯ -->
+  <div id="sources" style="scroll-margin-top:56px">
+    <h2>Звідки береться кожен розділ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Розділ</th><th>Що потрапляє</th><th>Що робить редактор</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Статті і дослідження</td><td>Опубліковані публікації з типом «Дослідження»</td><td>Ставить правильний тип публікації (<a href="m2.html" style="color:var(--inst);font-weight:600">M2</a>)</td></tr>
+          <tr><td class="lbl">Наукові рецензії</td><td>Опубліковані публікації з типом «Наукова рецензія»</td><td>Те саме. Звичайна «Рецензія» сюди не потрапляє</td></tr>
+          <tr><td class="lbl">Монографії і підручники</td><td>Опубліковані книжки з фаховим «Типом видання» (нижче)</td><td>Заповнює «Тип видання» на вкладці «Класифікація» твору (<a href="m5.html" style="color:var(--inst);font-weight:600">M5</a>)</td></tr>
+          <tr><td class="lbl">Фахові видання</td><td>Часописи з типом «Фаховий вісник / наукове видання»</td><td>У картці часопису (Уривки → «Періодичні видання») поле «Тип видання» – «Фаховий вісник / наукове видання»; за замовчуванням там «Дитяче / юнацьке видання»</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Діячі, про яких ідеться, і автори на картці дослідження беруться з полів самої публікації – «Автори публікації» і «Діячі, про яких йдеться».</p>
+  </div>
+
+  <!-- ТИП ВИДАННЯ -->
+  <div id="book-type" style="scroll-margin-top:56px">
+    <h2>Головна пастка – «Тип видання» книжки</h2>
+    <div class="alert rust">
+      <h4>Монографія з типом «Художній твір» тут не з'явиться ніколи</h4>
+      <p>Книжка потрапляє в бібліотеку дослідника <strong>лише</strong> через поле «Тип видання» (вкладка «Класифікація» твору). За замовчуванням там стоїть «Художній твір». Якщо монографію так і залишити, на сторінці її не буде, і система про це не попередить.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>«Тип видання»</th><th>У бібліотеці дослідника</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Монографія</td><td>так</td></tr>
+          <tr><td class="lbl">Підручник / навчальний посібник</td><td>так</td></tr>
+          <tr><td class="lbl">Методичний посібник</td><td>так</td></tr>
+          <tr><td class="lbl">Довідкове видання</td><td>так</td></tr>
+          <tr><td class="lbl">Антологія / збірник</td><td>лише з віковою категорією 18+</td></tr>
+          <tr><td class="lbl">Художній твір, Нонфікшн / науково-популярне, Інше</td><td>ні</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert gold">
+      <h4>Збірки – тимчасове правило</h4>
+      <p>Тип «Антологія / збірник» мають і дитячі збірки: він описує, як складено книжку, а не для кого вона. Тому поки що збірка потрапляє в бібліотеку дослідника лише з віковою категорією 18+. Це <strong>тимчасове правило</strong>: остаточне рішення, як відрізняти фахові збірки від дитячих, чекає колегіального обговорення.</p>
+    </div>
+    <p>Те саме поле керує фільтром «Тип видання» в каталозі книжок, тож правильний тип потрібен не лише для цієї сторінки.</p>
+  </div>
+
+  <!-- ВАГА МОНОГРАФІЇ -->
+  <div id="weight" style="scroll-margin-top:56px">
+    <h2>Як монографія «набирає вагу»</h2>
+    <p>Число «N досліджень у КЛЮЧі» біля монографії рахує опубліковані дослідження й наукові рецензії, у яких цю книжку вказано в «Книгах, про які йдеться» (вкладка «Зв'язки» публікації).</p>
+    <div class="alert steel">
+      <h4>Дія редактора</h4>
+      <p>Оформлюючи дослідження чи наукову рецензію, додайте в «Книги, про які йдеться» кожну монографію, яку матеріал розглядає. Згадка в тексті чи вбудований блок книжки число не збільшують (<a href="embed_book_guide.html" style="color:var(--inst);font-weight:600">довідник «Як показати книгу в тексті»</a>).</p>
+    </div>
+  </div>
+
+  <!-- САМА СТОРІНКА -->
+  <div id="page" style="scroll-margin-top:56px">
+    <h2>Що редагується на самій сторінці</h2>
+    <p>Лише «Вступний текст» (Сторінки → Головна → Бібліотека дослідника). Розділи, лічильники й числа біля монографій система рахує сама – редагувати їх не можна й не треба.</p>
+  </div>
+
+  <!-- ЧЕКЛИСТ -->
+  <div id="checklist" style="scroll-margin-top:56px">
+    <h2>Чеклист</h2>
+    <div class="checklist">
+      <h3>Щоб матеріал з'явився в бібліотеці дослідника</h3>
+      <div class="chk"><div class="box"></div><span>Дослідження – тип публікації «Дослідження», наукова рецензія – «Наукова рецензія»</span></div>
+      <div class="chk"><div class="box"></div><span>Фахова книжка – «Тип видання» змінено з «Художнього твору» на потрібний</span></div>
+      <div class="chk"><div class="box"></div><span>Фахова збірка – тип «Антологія / збірник» і вікова категорія 18+</span></div>
+      <div class="chk"><div class="box"></div><span>Фаховий часопис – тип «Фаховий вісник / наукове видання»</span></div>
+      <div class="chk"><div class="box"></div><span>У дослідженні чи рецензії монографії, які воно розглядає, – у «Книгах, про які йдеться»</span></div>
+      <div class="chk"><div class="box"></div><span>Картку опубліковано: чернетки на сторінці не показуються</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <span><a href="index.html">← Майстерня КЛЮЧ</a> · Довідник «Бібліотека дослідника» · v1.0</span>
+    <span>Тетяна Якушко, НБУ для дітей · Грудень 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
