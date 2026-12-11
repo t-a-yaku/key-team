@@ -1,0 +1,91 @@
+/* Спільна навігація Майстерні: кнопка «Головна», хлібні крихти, рядок ролей.
+   Підключається на кожній сторінці; кольори – сталі, щоб не залежати від змінних сторінки. */
+
+.nav-home {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.nav-home svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Хлібні крихти – під верхнім меню, світлі, дрібні */
+.crumbs {
+  background: #f7f3ec;
+  border-bottom: 1px solid #d4c9b8;
+  font-family: 'Geologica', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 8px 24px;
+}
+.crumbs ol {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+}
+.crumbs li { display: inline-flex; align-items: center; color: #4a3f35; }
+.crumbs li + li::before { content: '›'; padding: 0 8px; color: #6b5f52; }
+.crumbs a {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #7a4f00;
+  text-decoration: underline;
+  text-decoration-color: rgba(122,79,0,0.35);
+  text-underline-offset: 3px;
+  padding: 6px 0;
+}
+.crumbs a:hover, .crumbs a:focus-visible { text-decoration-color: currentColor; }
+.crumbs [aria-current="page"] { font-weight: 500; color: #1a1410; }
+
+/* Рядок ролей на головній: лишається нагорі при гортанні */
+.role-switch {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,243,236,0.97);
+  border-bottom: 1px solid #d4c9b8;
+  font-family: 'Geologica', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+.role-switch-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.role-switch-label {
+  color: #6b5f52;
+  white-space: nowrap;
+  padding: 12px 8px 12px 0;
+  flex-shrink: 0;
+}
+.role-switch a {
+  color: #1a1410;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 12px 10px;
+  border-bottom: 3px solid transparent;
+  flex-shrink: 0;
+}
+.role-switch a:hover, .role-switch a:focus-visible { border-bottom-color: var(--rc, #7a4f00); }
+.role-switch a.is-current { border-bottom-color: var(--rc, #7a4f00); font-weight: 500; }
+
+@media (max-width: 700px) {
+  /* На телефоні – усі ролі видно одразу: рядок переноситься, а не гортається вбік */
+  .role-switch { font-size: 13px; }
+  .role-switch-inner { padding: 4px 12px; flex-wrap: wrap; gap: 0; overflow-x: visible; }
+  .role-switch-label { display: none; }
+  .role-switch a { padding: 6px 8px; line-height: 1.35; border-bottom-width: 2px; }
+  .crumbs { padding: 6px 16px; }
+}

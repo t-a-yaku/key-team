@@ -26,8 +26,8 @@
     --lab-red-dim: rgba(231,76,60,0.12);
     --lab-surface: rgba(255,255,255,0.04);
     --lab-border: rgba(255,255,255,0.08);
-    --lab-text: rgba(247,243,236,0.85);
-    --lab-muted: rgba(247,243,236,0.4);
+    --lab-text: rgba(247,243,236,0.92);
+    --lab-muted: rgba(247,243,236,0.75);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +35,7 @@
 
   body {
     font-family: 'Geologica', sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     background: var(--lab-bg);
     color: var(--lab-text);
     line-height: 1.65;
@@ -59,7 +59,7 @@
 
   nav .nav-logo {
     font-family: 'Playfair Display', serif;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--pk-gold);
     letter-spacing: 0.05em;
@@ -74,7 +74,7 @@
   nav a {
     color: var(--lab-muted);
     text-decoration: none;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -110,7 +110,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -146,7 +146,7 @@
   }
 
   .hero-lead {
-    font-size: 15px;
+    font-size: 17px;
     color: var(--lab-muted);
     max-width: 560px;
     line-height: 1.6;
@@ -174,7 +174,7 @@
   }
 
   .stat-label {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--lab-muted);
     letter-spacing: 0.05em;
   }
@@ -194,7 +194,7 @@
 
   /* ═══ CHANNEL GRID ═══ */
   .section-label {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -253,7 +253,7 @@
   }
 
   .ch-desc {
-    font-size: 12.5px;
+    font-size: 14.5px;
     color: var(--lab-muted);
     line-height: 1.55;
     margin-bottom: 16px;
@@ -265,7 +265,7 @@
   }
 
   .ch-examples li {
-    font-size: 11.5px;
+    font-size: 13.5px;
     color: var(--lab-muted);
     padding: 4px 0 4px 14px;
     position: relative;
@@ -275,10 +275,10 @@
 
   .ch-examples li:last-child { border-bottom: none; }
 
-  .ch-bug .ch-examples li::before { content:'⚡'; position:absolute;left:0;font-size:10px;top:5px; }
-  .ch-ux .ch-examples li::before { content:'◈'; position:absolute;left:0;font-size:10px;top:5px;color:var(--lab-accent); }
-  .ch-idea .ch-examples li::before { content:'◆'; position:absolute;left:0;font-size:10px;top:5px;color:var(--lab-green); }
-  .ch-editorial .ch-examples li::before { content:'✦'; position:absolute;left:0;font-size:10px;top:5px;color:var(--pk-gold); }
+  .ch-bug .ch-examples li::before { content:'⚡'; position:absolute;left:0;font-size:12px;top:5px; }
+  .ch-ux .ch-examples li::before { content:'◈'; position:absolute;left:0;font-size:12px;top:5px;color:var(--lab-accent); }
+  .ch-idea .ch-examples li::before { content:'◆'; position:absolute;left:0;font-size:12px;top:5px;color:var(--lab-green); }
+  .ch-editorial .ch-examples li::before { content:'✦'; position:absolute;left:0;font-size:12px;top:5px;color:var(--pk-gold); }
 
   /* ═══ HOW IT WORKS ═══ */
   .flow {
@@ -328,14 +328,14 @@
   }
 
   .flow-title {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     color: #fff;
     margin-bottom: 6px;
   }
 
   .flow-desc {
-    font-size: 11.5px;
+    font-size: 13.5px;
     color: var(--lab-muted);
     line-height: 1.5;
   }
@@ -374,7 +374,7 @@
   .form-area h2 em { font-style: italic; color: var(--lab-accent); }
 
   .form-area .form-lead {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--lab-muted);
     margin-bottom: 32px;
     max-width: 500px;
@@ -396,7 +396,7 @@
   .form-group.full { grid-column: 1 / -1; }
 
   label {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -409,8 +409,8 @@
     border-radius: 4px;
     padding: 10px 14px;
     font-family: 'Geologica', sans-serif;
-    font-size: 13px;
-    font-weight: 300;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--lab-text);
     width: 100%;
     transition: border-color 0.2s;
@@ -453,7 +453,7 @@
   .type-btn.selected-edit { background: rgba(184,134,11,0.12); border-color: var(--pk-gold); color: var(--pk-gold); }
 
   .type-btn .tb-icon { font-size: 18px; display: block; margin-bottom: 4px; }
-  .type-btn .tb-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; display: block; }
+  .type-btn .tb-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; display: block; }
 
   .form-footer {
     display: flex;
@@ -465,7 +465,7 @@
   }
 
   .form-note {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--lab-muted);
     max-width: 400px;
     line-height: 1.5;
@@ -473,12 +473,12 @@
 
   .submit-btn {
     background: var(--lab-accent);
-    color: #fff;
+    color: #0f1a2e;
     border: none;
     border-radius: 4px;
     padding: 12px 28px;
     font-family: 'Geologica', sans-serif;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -513,7 +513,7 @@
   }
 
   .coming-soon-overlay p {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--lab-muted);
     text-align: center;
     max-width: 360px;
@@ -525,7 +525,7 @@
     background: var(--lab-amber-dim);
     border: 1px solid var(--lab-amber);
     color: var(--lab-amber);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -567,7 +567,7 @@
   .status-todo { background: var(--lab-border); }
 
   .road-label {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -579,13 +579,13 @@
   .todo .road-label { color: var(--lab-muted); }
 
   .road-text {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--lab-text);
     line-height: 1.4;
   }
 
   .road-note {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--lab-muted);
     margin-top: 2px;
   }
@@ -596,7 +596,7 @@
     margin: 0 auto;
     padding: 20px 48px 40px;
     border-top: 1px solid var(--lab-border);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--lab-muted);
     display: flex;
     justify-content: space-between;
@@ -615,11 +615,13 @@
     .flow::before { display: none; }
   }
 </style>
+<link rel="stylesheet" href="assets/site-nav.css">
+<script src="assets/site-nav.js" defer></script>
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="nav-logo">Майстерня КЛЮЧ</a>
+  <a href="index.html" class="nav-logo nav-home" title="Головна сторінка Майстерні КЛЮЧ"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5"/><path d="M3.5 6.5V13.5h3.5v-4h2v4h3.5V6.5"/></svg>Головна</a>
   <a href="https://forms.gle/DqwXaSJBBperVpRZ8" target="_blank" rel="noopener" style="color:var(--lab-accent)">🧪 Анкета тестувальника</a>
   <a href="#channels">Канали</a>
   <a href="#how">Як це працює</a>
@@ -659,11 +661,11 @@
   <!-- ФОРМА ТЕСТУВАЛЬНИКА — АКТИВНА -->
   <div style="background:linear-gradient(135deg,rgba(74,158,255,0.12),rgba(74,158,255,0.04));border:1px solid var(--lab-accent);border-radius:8px;padding:28px 32px;margin-bottom:40px;position:relative;overflow:hidden;">
     <div style="position:absolute;right:24px;top:18px;font-size:52px;opacity:0.12;">🧪</div>
-    <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--lab-accent);margin-bottom:10px;">Зараз триває тестування</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--lab-accent);margin-bottom:10px;">Зараз триває тестування</div>
     <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--lab-text);margin-bottom:10px;line-height:1.25;">Анкета тестувальника порталу</h2>
-    <p style="font-size:13.5px;color:var(--lab-muted);line-height:1.6;max-width:540px;margin-bottom:18px;">Портал проходить тестування з колегами перед публічним анонсом. Якщо ви працювали з КЛЮЧЕМ – заповніть анкету: що спрацювало, що заплутало, чого бракувало. Кожна відповідь впливає на те, яким портал побачить мережа.</p>
-    <a href="https://forms.gle/DqwXaSJBBperVpRZ8" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--lab-accent);color:#0a0e14;font-size:13px;font-weight:600;padding:11px 22px;border-radius:5px;text-decoration:none;transition:opacity 0.2s;">Заповнити анкету →</a>
-    <p style="font-size:11px;color:var(--lab-muted);margin-top:12px;opacity:0.7;">Відкриється Google Forms у новій вкладці</p>
+    <p style="font-size:15.5px;color:var(--lab-muted);line-height:1.6;max-width:540px;margin-bottom:18px;">Портал проходить тестування з колегами перед публічним анонсом. Якщо ви працювали з КЛЮЧЕМ – заповніть анкету: що спрацювало, що заплутало, чого бракувало. Кожна відповідь впливає на те, яким портал побачить мережа.</p>
+    <a href="https://forms.gle/DqwXaSJBBperVpRZ8" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--lab-accent);color:#0a0e14;font-size:15px;font-weight:600;padding:11px 22px;border-radius:5px;text-decoration:none;transition:opacity 0.2s;">Заповнити анкету →</a>
+    <p style="font-size:13px;color:var(--lab-muted);margin-top:12px;opacity:0.7;">Відкриється Google Forms у новій вкладці</p>
   </div>
 
   <!-- CHANNELS -->
@@ -895,25 +897,25 @@
   </div>
 
   <div style="margin-bottom:64px;">
-    <p style="font-size:13px;color:var(--lab-muted);margin-bottom:20px;max-width:560px;line-height:1.6;">Питання, де потрібна редакційна політика – збираємо тут щоб вирішувати списком, а не ситуативно в процесі наповнення. Форма для подання питань і таблиця поточного статусу нижче.</p>
+    <p style="font-size:15px;color:var(--lab-muted);margin-bottom:20px;max-width:560px;line-height:1.6;">Питання, де потрібна редакційна політика – збираємо тут щоб вирішувати списком, а не ситуативно в процесі наповнення. Форма для подання питань і таблиця поточного статусу нижче.</p>
 
     <!-- ФОРМА ПОДАННЯ ПИТАННЯ -->
     <div style="background:var(--lab-surface);border:1px solid var(--lab-border);border-radius:6px;padding:24px 28px;margin-bottom:16px;">
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--lab-accent);margin-bottom:12px;">Подати питання на розгляд</div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--lab-accent);margin-bottom:12px;">Подати питання на розгляд</div>
       <!-- ВСТАВТЕ ПОСИЛАННЯ НА GOOGLE FORM -->
       <div style="background:rgba(74,158,255,0.08);border:1px dashed rgba(74,158,255,0.3);border-radius:4px;padding:32px;text-align:center;">
-        <div style="font-size:13px;color:var(--lab-muted);margin-bottom:8px;">Тут буде вбудована форма Google Forms</div>
-        <div style="font-size:11px;color:rgba(74,158,255,0.6);">Додайте iframe або посилання на форму</div>
+        <div style="font-size:15px;color:var(--lab-muted);margin-bottom:8px;">Тут буде вбудована форма Google Forms</div>
+        <div style="font-size:13px;color:rgba(74,158,255,0.6);">Додайте iframe або посилання на форму</div>
       </div>
     </div>
 
     <!-- ТАБЛИЦЯ СТАТУСІВ -->
     <div style="background:var(--lab-surface);border:1px solid var(--lab-border);border-radius:6px;padding:24px 28px;">
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--lab-green);margin-bottom:12px;">Поточний стан черги</div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--lab-green);margin-bottom:12px;">Поточний стан черги</div>
       <!-- ВСТАВТЕ ПОСИЛАННЯ НА GOOGLE SHEETS -->
       <div style="background:rgba(46,204,113,0.06);border:1px dashed rgba(46,204,113,0.3);border-radius:4px;padding:32px;text-align:center;">
-        <div style="font-size:13px;color:var(--lab-muted);margin-bottom:8px;">Тут буде вбудована таблиця Google Sheets</div>
-        <div style="font-size:11px;color:rgba(46,204,113,0.5);">Додайте iframe з таблицею статусів</div>
+        <div style="font-size:15px;color:var(--lab-muted);margin-bottom:8px;">Тут буде вбудована таблиця Google Sheets</div>
+        <div style="font-size:13px;color:rgba(46,204,113,0.5);">Додайте iframe з таблицею статусів</div>
       </div>
     </div>
   </div>

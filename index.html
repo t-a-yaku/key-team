@@ -53,7 +53,7 @@
     justify-content: center;
     padding: 80px 48px 60px;
     position: relative;
-    background: var(--pk-ink);
+    background: var(--pk-paper-dark);
     overflow: hidden;
   }
 
@@ -90,7 +90,7 @@
     font-size: clamp(280px, 35vw, 520px);
     font-weight: 700;
     font-style: italic;
-    color: rgba(184,134,11,0.06);
+    color: rgba(184,134,11,0.10);
     line-height: 1;
     pointer-events: none;
     user-select: none;
@@ -109,7 +109,7 @@
     font-weight: 600;
     letter-spacing: 0.25em;
     text-transform: uppercase;
-    color: var(--pk-gold);
+    color: var(--pk-amber);
     margin-bottom: 20px;
     opacity: 0;
     animation: fadeUp 0.8s ease forwards 0.1s;
@@ -119,7 +119,7 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(42px, 7vw, 96px);
     font-weight: 700;
-    color: var(--pk-paper);
+    color: var(--pk-ink);
     line-height: 1.0;
     margin-bottom: 6px;
     opacity: 0;
@@ -128,7 +128,7 @@
 
   .hero-title em {
     font-style: italic;
-    color: var(--pk-gold);
+    color: var(--pk-amber);
   }
 
   .hero-subtitle {
@@ -136,7 +136,7 @@
     font-size: clamp(16px, 2.5vw, 26px);
     font-weight: 400;
     font-style: italic;
-    color: rgba(247,243,236,0.5);
+    color: var(--pk-muted);
     margin-bottom: 40px;
     opacity: 0;
     animation: fadeUp 0.8s ease forwards 0.4s;
@@ -151,14 +151,15 @@
   }
 
   .hero-meta span {
-    font-size: 12px;
-    color: rgba(247,243,236,0.4);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--pk-muted);
     letter-spacing: 0.05em;
   }
 
   .hero-meta strong {
-    color: rgba(247,243,236,0.65);
-    font-weight: 500;
+    color: var(--pk-ink);
+    font-weight: 600;
   }
 
   .hero-scroll {
@@ -178,7 +179,7 @@
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(247,243,236,0.3);
+    color: var(--pk-muted);
   }
 
   .scroll-line {
@@ -269,13 +270,13 @@
 
   .section-title em {
     font-style: italic;
-    color: var(--pk-gold);
+    color: var(--pk-amber);
   }
 
   /* ═══ ROLE MATRIX ═══ */
   .role-matrix {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 2px;
     margin-bottom: 80px;
     background: var(--pk-border);
@@ -303,22 +304,31 @@
 
   .role-card:hover { background: var(--pk-paper-dark); }
 
+  .role-card { scroll-margin-top: 64px; }
+
+  .role-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
   .role-icon {
-    font-size: 28px;
-    margin-bottom: 12px;
-    display: block;
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
   }
 
   .role-title {
     font-family: 'Playfair Display', serif;
     font-size: 18px;
     font-weight: 600;
-    margin-bottom: 4px;
     color: var(--pk-ink);
   }
 
   .role-desc {
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 400;
     color: var(--pk-muted);
     margin-bottom: 20px;
     line-height: 1.5;
@@ -499,7 +509,8 @@
 
   /* ═══ PRINCIPLES ═══ */
   .principles {
-    background: var(--pk-ink);
+    background: var(--pk-gold-light);
+    border: 1px solid var(--pk-gold-dim);
     border-radius: 6px;
     padding: 48px;
     margin-bottom: 80px;
@@ -514,7 +525,7 @@
     top: 20px;
     font-family: 'Playfair Display', serif;
     font-size: 120px;
-    color: rgba(184,134,11,0.1);
+    color: rgba(184,134,11,0.15);
     line-height: 1;
     pointer-events: none;
   }
@@ -523,37 +534,38 @@
     font-family: 'Playfair Display', serif;
     font-size: 28px;
     font-weight: 700;
-    color: var(--pk-paper);
+    color: var(--pk-ink);
     margin-bottom: 32px;
   }
 
   .principles h2 em {
     font-style: italic;
-    color: var(--pk-gold);
+    color: var(--pk-amber);
   }
 
   .principles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 28px;
   }
 
   .principle {
-    border-left: 2px solid rgba(184,134,11,0.4);
+    border-left: 3px solid var(--pk-gold);
     padding-left: 16px;
   }
 
   .principle h3 {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
-    color: var(--pk-gold-dim);
+    color: var(--pk-ink);
     margin-bottom: 6px;
   }
 
   .principle p {
-    font-size: 12px;
-    color: rgba(247,243,236,0.5);
-    line-height: 1.55;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--pk-ink);
+    line-height: 1.6;
     max-width: 100%;
     margin: 0;
   }
@@ -592,7 +604,7 @@
   }
 
   .footer-right a {
-    color: var(--pk-gold);
+    color: var(--pk-amber);
     text-decoration: none;
   }
 
@@ -603,10 +615,13 @@
     .concept-strip { padding: 16px 24px; }
     .main { padding: 48px 24px 80px; }
     .principles { padding: 32px 24px; }
+    .role-card { padding: 24px 18px 20px; }
     footer { padding: 24px; flex-direction: column; }
     .footer-right { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="assets/site-nav.css">
+<script src="assets/site-nav.js" defer></script>
 </head>
 <body>
 
@@ -657,6 +672,18 @@
   </div>
 </div>
 
+<!-- ═══ ROLE SWITCH ═══ -->
+<nav class="role-switch" aria-label="Ролі – перейти до маршруту">
+  <div class="role-switch-inner">
+    <span class="role-switch-label">Ролі:</span>
+    <a href="#role-catalog" style="--rc: var(--role-catalog)">Каталогізатор</a>
+    <a href="#role-content" style="--rc: var(--role-content)">Контент-менеджер</a>
+    <a href="#role-method" style="--rc: var(--role-method)">Методист</a>
+    <a href="#role-regional" style="--rc: var(--role-regional)">Регіональний куратор</a>
+    <a href="#role-editor" style="--rc: var(--role-editor)">Редактор-книгознавець</a>
+  </div>
+</nav>
+
 <!-- ═══ MAIN ═══ -->
 <main class="main">
 
@@ -668,59 +695,12 @@
 
   <div class="role-matrix">
 
-    <!-- Редактор-книгознавець -->
-    <div class="role-card" style="--role-color: var(--role-editor)">
-      <span class="role-icon">📚</span>
-      <h3 class="role-title">Редактор-книгознавець</h3>
-      <p class="role-desc">Публікації, диспути, ретрокаталогізація, редакційна політика</p>
-      <div class="role-modules">
-        <a href="m1.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">M1</span>
-          <span class="mod-name">Орієнтація: як влаштований КЛЮЧ</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="m2.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">M2</span>
-          <span class="mod-name">Публікації: рецензії, статті, дослідження</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="m4.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">M4</span>
-          <span class="mod-name">Ретрокаталогізація: від матеріалу до зв'язків</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="m8.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">M8</span>
-          <span class="mod-name">Картка діяча: імена, кар'єра, пам'ять, фото</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="m3.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">M3</span>
-          <span class="mod-name">Диспути та опитування</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="methodic_advice_guide.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">Д</span>
-          <span class="mod-name">Довідник: методичні поради в публікації</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="embed_book_guide.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">Д</span>
-          <span class="mod-name">Довідник: як показати книгу в тексті</span>
-          <span class="mod-arrow">→</span>
-        </a>
-        <a href="research_library_guide.html" class="mod-link">
-          <span class="mod-badge" style="background:var(--role-editor)">Д</span>
-          <span class="mod-name">Довідник: Бібліотека дослідника</span>
-          <span class="mod-arrow">→</span>
-        </a>
-      </div>
-    </div>
-
     <!-- Каталогізатор -->
-    <div class="role-card" style="--role-color: var(--role-catalog)">
-      <span class="role-icon">🏷</span>
-      <h3 class="role-title">Каталогізатор</h3>
+    <div class="role-card" id="role-catalog" style="--role-color: var(--role-catalog)">
+      <div class="role-head">
+        <span class="role-icon">🏷</span>
+        <h3 class="role-title">Каталогізатор</h3>
+      </div>
       <p class="role-desc">Розмітка книг: теги, жанри, вікові групи, ключові слова</p>
       <div class="role-modules">
         <a href="m1.html" class="mod-link">
@@ -767,9 +747,11 @@
     </div>
 
     <!-- Контент-менеджер -->
-    <div class="role-card" style="--role-color: var(--role-content)">
-      <span class="role-icon">⚙️</span>
-      <h3 class="role-title">Контент-менеджер</h3>
+    <div class="role-card" id="role-content" style="--role-color: var(--role-content)">
+      <div class="role-head">
+        <span class="role-icon">⚙️</span>
+        <h3 class="role-title">Контент-менеджер</h3>
+      </div>
       <p class="role-desc">Всі сутності, обидва потоки наповнення, операційний ритм</p>
       <div class="role-modules">
         <a href="m1.html" class="mod-link">
@@ -851,9 +833,11 @@
     </div>
 
     <!-- Методист -->
-    <div class="role-card" style="--role-color: var(--role-method)">
-      <span class="role-icon">🎯</span>
-      <h3 class="role-title">Методист</h3>
+    <div class="role-card" id="role-method" style="--role-color: var(--role-method)">
+      <div class="role-head">
+        <span class="role-icon">🎯</span>
+        <h3 class="role-title">Методист</h3>
+      </div>
       <p class="role-desc">Сценарії заходів, ігротека, події, PDF-картки для бібліотекарів</p>
       <div class="role-modules">
         <a href="m1.html" class="mod-link">
@@ -880,9 +864,11 @@
     </div>
 
     <!-- Регіональний куратор -->
-    <div class="role-card" style="--role-color: var(--role-regional)">
-      <span class="role-icon">🗺</span>
-      <h3 class="role-title">Регіональний куратор</h3>
+    <div class="role-card" id="role-regional" style="--role-color: var(--role-regional)">
+      <div class="role-head">
+        <span class="role-icon">🗺</span>
+        <h3 class="role-title">Регіональний куратор</h3>
+      </div>
       <p class="role-desc">Місцевий шар: установи, автори регіону, пам'ятні місця</p>
       <div class="role-modules">
         <a href="m1.html" class="mod-link">
@@ -913,6 +899,56 @@
       </div>
     </div>
 
+    <!-- Редактор-книгознавець -->
+    <div class="role-card" id="role-editor" style="--role-color: var(--role-editor)">
+      <div class="role-head">
+        <span class="role-icon">📚</span>
+        <h3 class="role-title">Редактор-книгознавець</h3>
+      </div>
+      <p class="role-desc">Публікації, диспути, ретрокаталогізація, редакційна політика</p>
+      <div class="role-modules">
+        <a href="m1.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">M1</span>
+          <span class="mod-name">Орієнтація: як влаштований КЛЮЧ</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="m2.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">M2</span>
+          <span class="mod-name">Публікації: рецензії, статті, дослідження</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="m4.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">M4</span>
+          <span class="mod-name">Ретрокаталогізація: від матеріалу до зв'язків</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="m8.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">M8</span>
+          <span class="mod-name">Картка діяча: імена, кар'єра, пам'ять, фото</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="m3.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">M3</span>
+          <span class="mod-name">Диспути та опитування</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="methodic_advice_guide.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">Д</span>
+          <span class="mod-name">Довідник: методичні поради в публікації</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="embed_book_guide.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">Д</span>
+          <span class="mod-name">Довідник: як показати книгу в тексті</span>
+          <span class="mod-arrow">→</span>
+        </a>
+        <a href="research_library_guide.html" class="mod-link">
+          <span class="mod-badge" style="background:var(--role-editor)">Д</span>
+          <span class="mod-name">Довідник: Бібліотека дослідника</span>
+          <span class="mod-arrow">→</span>
+        </a>
+      </div>
+    </div>
   </div>
 
 
@@ -1205,18 +1241,18 @@
     <div style="background:#0f1a2e;border-radius:6px;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1px solid #1a2a42;position:relative;overflow:hidden;">
       <div style="position:absolute;top:0;right:0;width:300px;height:100%;background:radial-gradient(ellipse at right,rgba(74,158,255,0.06) 0%,transparent 70%);pointer-events:none;"></div>
       <div style="position:relative;">
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#4a9eff;margin-bottom:8px;">⚗ Підрозділ Майстерні</div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#4a9eff;margin-bottom:8px;">⚗ Підрозділ Майстерні</div>
         <div style="font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,30px);font-weight:700;color:#fff;margin-bottom:8px;">Лабораторія</div>
-        <div style="font-size:13px;color:rgba(247,243,236,0.45);max-width:480px;line-height:1.55;">Місце, де досвід користувача стає даними. Баґрепорти, відгуки про зручність, ідеї нових функцій і редакційні пропозиції – нічого не губиться.</div>
+        <div style="font-size:15px;font-weight:400;color:rgba(247,243,236,0.85);max-width:480px;line-height:1.6;">Місце, де досвід користувача стає даними. Баґрепорти, відгуки про зручність, ідеї нових функцій і редакційні пропозиції – нічого не губиться.</div>
       </div>
-      <div style="background:#4a9eff;color:#fff;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:12px 24px;border-radius:4px;white-space:nowrap;flex-shrink:0;">Відкрити →</div>
+      <div style="background:#4a9eff;color:#0f1a2e;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:12px 24px;border-radius:4px;white-space:nowrap;flex-shrink:0;">Відкрити →</div>
     </div>
   </a>
 
   <!-- PRINCIPLES -->
   <div class="principles">
     <h2>Засадничі принципи<br><em>майстерні</em></h2>
-    <p style="font-size:13px;opacity:.75;margin:-8px 0 20px">Як діяти за кожним із них – <a href="m1.html#rules" style="color:inherit">M1, розділ 1.6 «Спільні правила»</a>.</p>
+    <p style="font-size:15px;font-weight:400;color:var(--pk-ink);margin:-8px 0 24px">Як діяти за кожним із них – <a href="m1.html#rules" style="color:var(--pk-amber)">M1, розділ 1.6 «Спільні правила»</a>.</p>
     <div class="principles-grid">
       <div class="principle">
         <h3>Одна особа – одна картка</h3>
