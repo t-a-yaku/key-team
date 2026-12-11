@@ -46,8 +46,10 @@
     try { role = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (err) {}
     if (role && (!role.pages || role.pages.indexOf(file) === -1)) role = null;
 
-    var nav = document.createElement('nav');
+    // div з роллю navigation, а не <nav>: стилі сторінок задають «nav a» (великі літери, золото)
+    var nav = document.createElement('div');
     nav.className = 'crumbs';
+    nav.setAttribute('role', 'navigation');
     nav.setAttribute('aria-label', 'Де ви зараз');
     var ol = document.createElement('ol');
     function item(text, href) {

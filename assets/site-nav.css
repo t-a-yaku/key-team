@@ -31,6 +31,9 @@
 .crumbs li { display: inline-flex; align-items: center; color: #4a3f35; }
 .crumbs li + li::before { content: '›'; padding: 0 8px; color: #6b5f52; }
 .crumbs a {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
   color: #7a4f00;
   text-decoration: underline;
   text-decoration-color: rgba(122,79,0,0.35);
@@ -79,6 +82,10 @@
 .role-switch a.is-current { border-bottom-color: var(--rc, #7a4f00); font-weight: 500; }
 
 @media (max-width: 700px) {
-  .role-switch-inner { padding: 0 24px; }
+  /* На телефоні – усі ролі видно одразу: рядок переноситься, а не гортається вбік */
+  .role-switch { font-size: 13px; }
+  .role-switch-inner { padding: 4px 12px; flex-wrap: wrap; gap: 0; overflow-x: visible; }
+  .role-switch-label { display: none; }
+  .role-switch a { padding: 6px 8px; line-height: 1.35; border-bottom-width: 2px; }
   .crumbs { padding: 6px 16px; }
 }
